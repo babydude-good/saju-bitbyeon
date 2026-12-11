@@ -59,6 +59,14 @@
       display: block; width: 100%; text-align: center; background: var(--accent); color: #fff;
       font-weight: 800; font-size: 16px; padding: 14px; border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
     }
+    /* 상단 가치 제안 — 듣고 잊히는 사주 대신 PDF로 평생 소장 */
+    .hero-keep {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,180,120,0.35);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;
+    }
+    .hero-keep .keep-q { font-size: 13.5px; color: #ffc79c; font-weight: 800; margin-bottom: 3px; }
+    .hero-keep .keep-a { font-size: 14px; color: #fff; font-weight: 700; line-height: 1.45; }
+    .hero-keep .keep-a b { color: #ffb37e; }
 
     h2.sec-title { font-size: 19px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.3px; }
     .sub-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
@@ -307,6 +315,7 @@
 
     /* ===== 신뢰 ===== */
     .trust-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .trust-grid .trust-item:nth-child(5) { grid-column: 1 / -1; }
     .trust-item { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px; }
     .trust-k { font-size:12.5px; font-weight:900; color:var(--accent-dark); margin-bottom:3px; }
     .trust-v { font-size:11.5px; color:#5b544d; line-height:1.5; }
@@ -326,6 +335,11 @@
       <div class="badge">🆓 생년월일만 있으면 · 2027 정미년 무료</div>
       <h1>2027년,<br/>좋은 달은 몇 월일까요?</h1>
       <p>생년월일 하나로 2027년 흐름을 만세력으로 계산해 드려요. 태어난 시(시주)와 대운까지 넣은 3~4줄 맞춤 풀이는 당근 채팅에서 0원.</p>
+
+      <div class="hero-keep">
+        <div class="keep-q">사주 듣고 다 잊어버리셨나요?</div>
+        <div class="keep-a">이제 <b>PDF 리포트로 평생 소장</b>하고 필요할 때 꺼내 보세요.</div>
+      </div>
 
       <div class="teaser-card" id="teaserCard">
         <div class="teaser-top">
@@ -369,7 +383,7 @@
     <!-- 실제 리포트 미리보기 -->
     <section id="preview-sec">
       <h2 class="sec-title">실제로 이런 리포트를 받아요</h2>
-      <p class="sub-desc">티저 다음에 오는 결과물이에요. 광고 문구가 아니라 실제 구성 그대로 보여드립니다.</p>
+      <p class="sub-desc">티저 다음에 오는 결과물이에요. PDF 리포트로 받아 두면 들었던 풀이를 잊어버려도 필요할 때 다시 꺼내 볼 수 있어요.</p>
       <div class="pv-tabs">
         <button type="button" class="pv-tab active" data-pv="990" onclick="pickPreview(this)">990원</button>
         <button type="button" class="pv-tab" data-pv="17000" onclick="pickPreview(this)">17,000원</button>
@@ -419,6 +433,7 @@
         <div class="trust-item"><div class="trust-k">명리심리상담사 1급</div><div class="trust-v">자격 보유 · 정통 명리학 기준에 맞춰 직접 풀이합니다</div></div>
         <div class="trust-item"><div class="trust-k">0원 1차 풀이</div><div class="trust-v">생년월일시만 보내면 핵심 3~4줄을 채팅으로 먼저 드립니다</div></div>
         <div class="trust-item"><div class="trust-k">비대면 진행</div><div class="trust-v">방문·전화 없이 당근 채팅으로만 진행합니다</div></div>
+        <div class="trust-item"><div class="trust-k">PDF 평생 소장</div><div class="trust-v">듣고 잊히는 사주 대신 PDF 리포트로 받아, 필요할 때 다시 꺼내 보세요</div></div>
         <div class="trust-item"><div class="trust-k">계좌는 채팅에서</div><div class="trust-v">신청 내용을 확인한 뒤 금액과 계좌를 함께 안내드려요</div></div>
       </div>
     </section>
