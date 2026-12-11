@@ -2123,7 +2123,7 @@ var SAJU_TEASER = (function () {
     showToast('모바일 고화질 JPG 이미지가 저장되었습니다.');
   }
 
-  // 비공개 결과 링크(#mode=result&tier=...)로 들어온 경우에만 결과 뷰어를 연다.
+  // 비공개 결과 링크(#r=... 또는 예전 형식 #mode=result&tier=...)로 들어온 경우에만 결과 뷰어를 연다.
   function openResultIfLinked() {
     if (!hasResultHash()) return;
     renderResult();
