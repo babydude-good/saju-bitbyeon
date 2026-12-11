@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PMT8B8DGTW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PMT8B8DGTW');
+  </script>
   <title>2027년 내게 좋은 달은? | 무료 사주 티저 · 운명과 사주 연구소</title>
   <meta name="description" content="생년월일만 넣으면 2027 정미년 핵심 키워드와 좋은 달·조심할 달을 만세력으로 바로 계산해 드려요. 태어난 시와 대운까지 반영한 3~4줄 맞춤 풀이는 당근 채팅에서 0원. 990원 맛보기부터 100페이지급 고급 리포트까지." />
   <style>
@@ -579,7 +587,7 @@
     </p>
     <p class="chat-sheet-paste" id="chatFallbackPaste">복사된 신청 문구는 대화창에 <b>붙여넣기</b>만 하면 신청 끝!</p>
     <button type="button" class="submit-btn" onclick="openDaangnChat()">💬 당근 앱에서 채팅 열기</button>
-    <a class="chat-sheet-link" href="https://www.daangn.com/kr/local-profile/운명과-사주-연구소-xy67wn32rq5g/" target="_blank" rel="noopener">앱이 없다면? 당근 프로필 페이지 열기 →</a>
+    <a class="chat-sheet-link" href="https://www.daangn.com/kr/local-profile/운명과-사주-연구소-xy67wn32rq5g/" target="_blank" rel="noopener" onclick="trackEvent('daangn_chat_click',{location:'profile_link'})">앱이 없다면? 당근 프로필 페이지 열기 →</a>
     <button type="button" class="chat-sheet-close" onclick="closeChatFallback()">닫기</button>
   </div>
 </div>
@@ -1143,6 +1151,17 @@ var SAJU_TEASER = (function () {
   }
 
   /* =====================================================================
+     GA4 전환 이벤트
+     · 통계 코드가 없거나 차단돼도 화면 동작에는 영향이 없게 감싼다
+     · 생년월일 같은 입력값은 절대 보내지 않고 주제명·위치만 보낸다
+     ===================================================================== */
+  function trackEvent(name, params) {
+    try {
+      if (typeof gtag === 'function') gtag('event', name, params || {});
+    } catch (e) { /* 통계 실패는 무시 */ }
+  }
+
+  /* =====================================================================
      당근 채팅 바로 열기
      - 앱: 당근 앱 딥링크(비즈프로필 화면 → [채팅] 버튼)
      - 앱이 없거나 자동 전환이 막히면 안내 시트로 웹 프로필까지 안내
@@ -1165,7 +1184,8 @@ var SAJU_TEASER = (function () {
 
   /* 앱을 열어보고, 1.8초 안에 앱으로 넘어가지 않으면 안내 시트를 띄운다.
      copied=true 이면 방금 신청 문구를 복사한 경우라 안내 문구가 달라진다. */
-  function openDaangnChat(copied) {
+  function openDaangnChat(copied, where) {
+    trackEvent('daangn_chat_click', { location: where || 'fallback_sheet' });
     closeChatFallback();
     var isCopied = copied === true;
     var title = document.getElementById('chatFallbackTitle');
@@ -1395,7 +1415,7 @@ var SAJU_TEASER = (function () {
     const msg = `[사주 분석 신청]\n• 상품: ${plan}\n• ${nameLabel}: ${name} (${gender})\n• 생년월일: ${birth} (${cal})\n• 태어난 시간: ${time}\n• 궁금한 점: ${q}\n\n${closing}`;
     /* 1) 신청 문구를 클립보드에 조용히 복사  2) 곧바로 당근 앱 채팅으로 이동 */
     copyText(msg, '');
-    openDaangnChat(true);
+    openDaangnChat(true, 'apply_form');
   }
 
   /* ---------- 카드 그리기 (판매자 생성기와 동일한 코드) ---------- */
@@ -1725,6 +1745,7 @@ var SAJU_TEASER = (function () {
     }
     clearTeaserError();
     TLAST = data;
+    if (!keepScroll) trackEvent('teaser_submit', { topic: TSTATE.topic });
     box.innerHTML = renderTeaser(data);
     sec.classList.remove('hidden');
     setSticky('chat');
@@ -1797,7 +1818,7 @@ var SAJU_TEASER = (function () {
   function sendTeaserToChat() {
     if (!TLAST) return;
     copyText(SAJU_TEASER.chatText(TLAST), '');
-    openDaangnChat(true);
+    openDaangnChat(true, 'teaser_result');
   }
 
   function goTeaser() {
