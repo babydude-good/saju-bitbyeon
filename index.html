@@ -171,14 +171,18 @@
       transform: translateY(110%); transition: transform .22s ease;
     }
     .sticky-bottom.show { transform: translateY(0); }
+    .sticky-inner { width: 100%; max-width: 508px; display: flex; flex-direction: column; }
     .sticky-bottom button {
       max-width: 508px; width: 100%; background: var(--accent); color: #fff;
       border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 800; cursor: pointer;
     }
+    .sticky-hint { display: none; margin: 0 0 7px; font-size: 11.5px; color: var(--muted); text-align: center; line-height: 1.4; }
+    .sticky-hint.show { display: block; }
     .toast {
       position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%);
-      background: rgba(30,27,24,0.92); color: #fff; padding: 10px 16px; border-radius: 999px;
+      background: rgba(30,27,24,0.94); color: #fff; padding: 10px 16px; border-radius: 14px;
       font-size: 13px; font-weight: 600; z-index: 50; display: none;
+      max-width: calc(100vw - 32px); width: max-content; text-align: center; line-height: 1.5;
     }
 
     /* 당근 앱 자동 연결이 안 될 때 뜨는 안내 시트 */
@@ -197,7 +201,18 @@
     .chat-sheet-desc b { color: var(--ink); }
     .chat-sheet-link { display: block; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--accent-dark); }
     .chat-sheet-close { margin-top: 10px; background: none; border: none; color: var(--muted); font-size: 13px; padding: 8px; cursor: pointer; }
-    .chat-sheet-paste { display: none; margin: -8px 0 16px; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); }
+    .chat-sheet-paste { display: none; margin: 0 0 16px; font-size: 12.5px; font-weight: 800; color: var(--accent-dark); line-height: 1.55; }
+    .chat-sheet-steps {
+      margin: 0 auto 14px; padding-left: 20px; max-width: 340px; text-align: left;
+      font-size: 13px; color: var(--muted); line-height: 1.65;
+    }
+    .chat-sheet-steps li { margin-bottom: 5px; }
+    .chat-sheet-steps b { color: var(--ink); }
+    .chat-sheet-copy {
+      display: none; margin-top: 8px; padding: 6px; background: none; border: none; cursor: pointer;
+      color: var(--accent-dark); font-size: 12.5px; font-weight: 700; text-decoration: underline;
+    }
+    .chat-sheet-copy.show { display: inline-block; }
     .submit-hint { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.55; text-align: center; }
     .submit-hint b { color: var(--accent-dark); }
 
@@ -515,8 +530,8 @@
             </div>
           </div>
 
-          <button type="submit" class="submit-btn">신청 내역 복사하고 당근 채팅 열기 💬</button>
-          <p class="submit-hint">누르면 신청 내용이 자동으로 복사되고 당근 앱이 열려요. 프로필의 <b>[채팅]</b>을 누른 뒤 대화창에 <b>붙여넣기</b>만 하면 신청 끝!</p>
+          <button type="submit" class="submit-btn">📋 신청 내용 복사하고 당근 채팅 열기 💬</button>
+          <p class="submit-hint"><b>1)</b> 누르면 신청 내용이 자동으로 <b>복사</b>돼요 → <b>2)</b> 당근 프로필이 열리면 <b>[채팅]</b>을 누르고 대화창에 <b>붙여넣기</b>만 하면 신청 끝!</p>
         </form>
       </div>
     </section>
@@ -589,19 +604,26 @@
 </div>
 
 <div class="sticky-bottom" id="stickyBar">
-  <button id="stickyBtn" onclick="goTeaser()">내 2027 무료 티저 보기 (10초)</button>
+  <div class="sticky-inner">
+    <p class="sticky-hint" id="stickyHint">누르면 문구 복사 → 당근 [채팅]에서 붙여넣기</p>
+    <button id="stickyBtn" onclick="goTeaser()">내 2027 무료 티저 보기 (10초)</button>
+  </div>
 </div>
 
 <!-- 당근 앱 자동 연결 실패 시 안내 -->
 <div class="chat-fallback" id="chatFallback" role="dialog" aria-modal="true" aria-labelledby="chatFallbackTitle">
   <div class="chat-sheet">
     <div class="chat-sheet-title" id="chatFallbackTitle">💬 당근 채팅으로 이동할까요?</div>
-    <p class="chat-sheet-desc">
-      당근 앱이 자동으로 열리지 않았어요. 아래 버튼을 누르면 <b>운명과 사주 연구소</b> 프로필로 이동해요.<br />
-      프로필의 <b>[채팅]</b> 버튼을 누르면 대화창이 열립니다.
+    <p class="chat-sheet-desc" id="chatFallbackDesc">
+      당근 앱이 자동으로 열리지 않았어요. 아래 버튼을 누르면 <b>운명과 사주 연구소</b> 프로필로 이동해요.
     </p>
-    <p class="chat-sheet-paste" id="chatFallbackPaste">복사된 신청 문구는 대화창에 <b>붙여넣기</b>만 하면 신청 끝!</p>
+    <ol class="chat-sheet-steps">
+      <li>아래 버튼을 눌러 <b>운명과 사주 연구소</b> 프로필 열기</li>
+      <li>프로필의 <b>[채팅]</b>을 눌러 대화창 열기</li>
+    </ol>
+    <p class="chat-sheet-paste" id="chatFallbackPaste">📋 복사된 신청 문구는 대화창을 길게 눌러 <b>붙여넣기</b>만 하면 끝!</p>
     <button type="button" class="submit-btn" onclick="openDaangnChat()">💬 당근 앱에서 채팅 열기</button>
+    <button type="button" class="chat-sheet-copy" id="chatFallbackCopy" onclick="recopyChatText()">복사가 안 됐나요? 문구 다시 복사</button>
     <a class="chat-sheet-link" href="https://www.daangn.com/kr/local-profile/운명과-사주-연구소-xy67wn32rq5g/" target="_blank" rel="noopener" onclick="trackEvent('daangn_chat_click',{location:'profile_link'})">앱이 없다면? 당근 프로필 페이지 열기 →</a>
     <button type="button" class="chat-sheet-close" onclick="closeChatFallback()">닫기</button>
   </div>
@@ -1187,6 +1209,9 @@ var SAJU_TEASER = (function () {
     webUrl: 'https://www.daangn.com/kr/local-profile/운명과-사주-연구소-xy67wn32rq5g/'
   };
 
+  /* 직전에 복사한 채팅 문구와 복사 성공 여부 — 안내 시트에서 다시 복사할 수 있게 남겨 둔다. */
+  var CHAT_STATE = { copied: false, text: '' };
+
   function showChatFallback() {
     const el = document.getElementById('chatFallback');
     if (el) el.classList.add('show');
@@ -1198,15 +1223,25 @@ var SAJU_TEASER = (function () {
   }
 
   /* 앱을 열어보고, 1.8초 안에 앱으로 넘어가지 않으면 안내 시트를 띄운다.
-     copied=true 이면 방금 신청 문구를 복사한 경우라 안내 문구가 달라진다. */
+     copied=true 이면 방금 신청 문구를 복사한 경우라 안내 문구가 달라진다.
+     copied 를 생략하면 직전 복사 상태를 그대로 이어받는다(안내 시트에서 다시 열 때). */
   function openDaangnChat(copied, where) {
     trackEvent('daangn_chat_click', { location: where || 'fallback_sheet' });
     closeChatFallback();
-    var isCopied = copied === true;
+    var isCopied = (copied === true) || (copied === undefined && CHAT_STATE.copied);
+    if (copied !== undefined) CHAT_STATE.copied = (copied === true);
     var title = document.getElementById('chatFallbackTitle');
-    if (title) { title.textContent = isCopied ? '✅ 신청 내용이 복사됐어요' : '💬 당근 채팅으로 이동할까요?'; }
+    if (title) { title.textContent = isCopied ? '✅ 신청 문구가 복사됐어요' : '💬 당근 채팅으로 이동할까요?'; }
+    var desc = document.getElementById('chatFallbackDesc');
+    if (desc) {
+      desc.innerHTML = isCopied
+        ? '당근 앱이 자동으로 열리지 않았어요. 아래 <b>2단계</b>만 하면 신청 끝나요.'
+        : '당근 앱이 자동으로 열리지 않았어요. 아래 버튼을 누르면 <b>운명과 사주 연구소</b> 프로필로 이동해요.';
+    }
     const pasteNote = document.getElementById('chatFallbackPaste');
     if (pasteNote) { pasteNote.style.display = isCopied ? 'block' : 'none'; }
+    const copyBtn = document.getElementById('chatFallbackCopy');
+    if (copyBtn) { copyBtn.classList.toggle('show', !!CHAT_STATE.text && isCopied); }
     /* PC 브라우저에서는 앱 스킴을 열 수 없으니 안내 시트만 보여준다. */
     const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
     if (!isMobile) { showChatFallback(); return; }
@@ -1214,28 +1249,48 @@ var SAJU_TEASER = (function () {
     const onLeave = () => { left = true; };
     document.addEventListener('visibilitychange', onLeave);
     window.addEventListener('pagehide', onLeave, { once: true });
-    showToast(isCopied ? '신청 내용은 복사됐어요! 당근 앱으로 이동합니다.' : '당근 앱으로 이동합니다.');
+    /* 1) 복사 완료를 토스트로 먼저 알리고 → 2) 350ms 뒤에 당근 앱을 연다.
+       손님이 "복사됐다"를 본 상태로 앱을 보게 되고, 누를 버튼은 늘지 않는다. */
+    showToast(isCopied ? '📋 신청 문구 복사 완료! 프로필에서 [채팅] → 붙여넣기' : '당근 앱으로 이동합니다.');
+    setTimeout(() => {
+      try { window.location.href = DAANGN.appUrl; } catch (e) { showChatFallback(); }
+    }, 350);
     setTimeout(() => {
       document.removeEventListener('visibilitychange', onLeave);
       if (left || document.hidden) return;   // 앱이 열림
       showChatFallback();                    // 앱이 없거나 차단됨
-    }, 1800);
-    try { window.location.href = DAANGN.appUrl; } catch (e) { showChatFallback(); }
+    }, 2100);
   }
 
-  function copyText(text, msg) {
-    const done = () => { if (msg) showToast(msg); };
+  /* 안내 시트에서 문구를 다시 복사 — 브라우저가 자동 복사를 막았을 때 손님이 직접 누른다. */
+  function recopyChatText() {
+    if (!CHAT_STATE.text) return;
+    copyText(CHAT_STATE.text,
+      '✅ 문구를 다시 복사했어요. [채팅] 대화창에 붙여넣기 해 주세요.',
+      '복사가 안 됐어요. 대화창을 길게 눌러 직접 붙여넣어 주세요.');
+    CHAT_STATE.copied = true;
+  }
+
+  /* 복사 성공/실패를 알려 준다. 실패해도 화면 동작은 멈추지 않는다. */
+  function copyText(text, msg, failMsg) {
+    var done = function (ok) {
+      if (ok === false) { if (failMsg) showToast(failMsg); return; }
+      if (msg) showToast(msg);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(done);
-    } else {
+      navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
+      return;
+    }
+    var ok = false;
+    try {
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
+      ok = document.execCommand('copy') === true;
       document.body.removeChild(ta);
-      done();
-    }
+    } catch (e) { ok = false; }
+    done(ok);
   }
 
   /* =====================================================================
@@ -1428,8 +1483,9 @@ var SAJU_TEASER = (function () {
       ? '무료 1차 맛보기 풀이 신청합니다! 입금은 하지 않아도 된다고 알고 있어요. 편하실 때 답변 부탁드려요 :)'
       : '신청서 확인 부탁드립니다! 입금 계좌 안내 부탁드려요.';
     const msg = `[사주 분석 신청]\n• 상품: ${plan}\n• ${nameLabel}: ${name} (${gender})\n• 생년월일: ${birth} (${cal})\n• 태어난 시간: ${time}\n• 궁금한 점: ${q}\n\n${closing}`;
-    /* 1) 신청 문구를 클립보드에 조용히 복사  2) 곧바로 당근 앱 채팅으로 이동 */
-    copyText(msg, '');
+    /* 1) 신청 문구를 클립보드에 복사  2) 복사 사실을 토스트로 알리고 당근 앱 채팅으로 이동 */
+    CHAT_STATE.text = msg;
+    copyText(msg, '', '복사가 안 됐어요. 당근 프로필 [채팅]에서 직접 적어 보내 주세요.');
     openDaangnChat(true, 'apply_form');
   }
 
@@ -1820,8 +1876,8 @@ var SAJU_TEASER = (function () {
     h += '</div>';
 
     h += '<div class="tr-note">여기까지는 <b>생년월일만</b>으로 계산한 티저예요. 태어난 시(시주)와 대운까지 반영한 <b>3~4줄 맞춤 1차 풀이는 당근 채팅에서 0원</b>에 직접 풀어드립니다.</div>';
-    h += '<button type="button" class="teaser-btn" onclick="sendTeaserToChat()">이 정보 그대로 당근 채팅으로 3~4줄 무료 풀이 받기 💬</button>';
-    h += '<p class="teaser-hint">누르면 생년월일·주제·명식이 자동으로 복사되고 당근 앱이 열려요. 대화창에 붙여넣기만 하면 신청 끝!</p>';
+    h += '<button type="button" class="teaser-btn" onclick="sendTeaserToChat()">📋 복사하고 당근 채팅으로 3~4줄 무료 풀이 받기 💬</button>';
+    h += '<p class="teaser-hint"><b>1)</b> 누르면 생년월일·주제·명식이 자동으로 <b>복사</b>돼요 → <b>2)</b> 당근 프로필이 열리면 <b>[채팅]</b>을 누르고 대화창에 <b>붙여넣기</b>만 하면 끝!</p>';
     h += '<a class="tr-again" onclick="resetTeaser()">다른 생년월일·주제로 다시 보기</a>';
     h += '<details class="tr-details"><summary>이 결과는 어떻게 계산했나요?</summary>';
     h += '<p>생년월일을 만세력으로 계산해 년주·월주·일주를 세우고, 2027 정미년(丁未年)의 천간 丁(火)·지지 未(土)와 내 사주가 만나는 지점을 봤어요. 년주는 <b>입춘</b>, 월주는 <b>12절(節)</b> 시각에 바뀌는 기준을 그대로 썼고, 일주는 정오 기준입니다. 태어난 시(시주)와 대운은 아직 들어가지 않았어요.</p>';
@@ -1832,7 +1888,9 @@ var SAJU_TEASER = (function () {
 
   function sendTeaserToChat() {
     if (!TLAST) return;
-    copyText(SAJU_TEASER.chatText(TLAST), '');
+    var msg = SAJU_TEASER.chatText(TLAST);
+    CHAT_STATE.text = msg;
+    copyText(msg, '', '복사가 안 됐어요. 당근 프로필 [채팅]에서 직접 적어 보내 주세요.');
     openDaangnChat(true, 'teaser_result');
   }
 
@@ -1842,16 +1900,19 @@ var SAJU_TEASER = (function () {
     window.scrollTo(0, 0);
   }
 
-  /* 하단 고정 버튼: 티저를 보기 전에는 '티저 보기', 본 뒤에는 '채팅으로 무료 풀이' */
+  /* 하단 고정 버튼: 티저를 보기 전에는 '티저 보기', 본 뒤에는 '복사하고 채팅 열기' */
   function setSticky(mode) {
     var btn = byId('stickyBtn');
+    var hint = byId('stickyHint');
     if (!btn) return;
     if (mode === 'chat') {
-      btn.textContent = '이 정보로 3~4줄 무료 풀이 받기 💬';
+      btn.textContent = '📋 이 정보 복사하고 당근 채팅 열기 💬';
       btn.onclick = sendTeaserToChat;
+      if (hint) hint.classList.add('show');
     } else {
       btn.textContent = '내 2027 무료 티저 보기 (10초)';
       btn.onclick = goTeaser;
+      if (hint) hint.classList.remove('show');
     }
   }
 
