@@ -334,6 +334,25 @@
     .trust-item { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px; }
     .trust-k { font-size:12.5px; font-weight:900; color:var(--accent-dark); margin-bottom:3px; }
     .trust-v { font-size:11.5px; color:#5b544d; line-height:1.5; }
+
+    /* ===== 쿠팡 파트너스 추천 카드 (페이지 최하단 · 티저/채팅 전환과 분리) ===== */
+    .coupang-rec { padding: 4px 16px 24px; }
+    .coupang-rec.plain { padding: 0; }
+    .coupang-card {
+      display:flex; align-items:center; gap:10px;
+      background:#fff; border:1px solid var(--border); border-left:3px solid var(--accent);
+      border-radius:12px; padding:11px 12px; text-decoration:none; color:var(--ink);
+    }
+    .coupang-card:active { background:var(--soft); }
+    .coupang-ico {
+      flex:none; width:30px; height:30px; border-radius:9px; background:var(--soft);
+      display:flex; align-items:center; justify-content:center; font-size:15px;
+    }
+    .coupang-txt { flex:1; min-width:0; }
+    .coupang-t { display:block; font-size:13px; font-weight:800; color:#241b15; letter-spacing:-0.2px; }
+    .coupang-d { display:block; font-size:11.5px; color:var(--muted); line-height:1.45; margin-top:1px; }
+    .coupang-go { flex:none; font-size:12px; font-weight:800; color:var(--accent-dark); white-space:nowrap; }
+    .coupang-note { margin-top:7px; font-size:10.5px; line-height:1.5; color:#9c948c; letter-spacing:-0.1px; }
   </style>
 </head>
 <body>
@@ -565,6 +584,19 @@
         </div>
       </div>
     </section>
+
+    <!-- 쿠팡 파트너스 추천 카드 — 가격표·신뢰·신청·FAQ 아래, 페이지 맨 끝(푸터 자리) -->
+    <div class="coupang-rec" id="coupangMain">
+      <a class="coupang-card" href="https://link.coupang.com/a/jpovLxEhOu" target="_blank" rel="noopener noreferrer sponsored" onclick="trackEvent('coupang_click',{location:'landing_bottom'})">
+        <span class="coupang-ico">🛒</span>
+        <span class="coupang-txt">
+          <span class="coupang-t">쿠팡에서 추천 상품 보기</span>
+          <span class="coupang-d">필요한 물건이 있으면 쿠팡에서 바로 확인해 보세요.</span>
+        </span>
+        <span class="coupang-go">바로가기 →</span>
+      </a>
+      <p class="coupang-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
   </div>
 
   <!-- 2. 고객용 결과 수령 뷰 (비공개 링크로만 열림 · 5단 상품별로 화면 구성이 달라짐) -->
@@ -599,6 +631,19 @@
       <div class="sub-desc hidden" id="pdfFallbackNote" style="text-align:center;margin-top:8px;"></div>
 
       <div class="card-box tier-bottom" id="tierBottomBox"></div>
+
+      <!-- 쿠팡 파트너스 추천 카드 — PDF/JPG 저장 버튼·업그레이드 카드 아래 (#r= 직통 방문자도 볼 수 있게) -->
+      <div class="coupang-rec plain" id="coupangResult">
+        <a class="coupang-card" href="https://link.coupang.com/a/jpovLxEhOu" target="_blank" rel="noopener noreferrer sponsored" onclick="trackEvent('coupang_click',{location:'result_bottom'})">
+          <span class="coupang-ico">🛒</span>
+          <span class="coupang-txt">
+            <span class="coupang-t">쿠팡에서 추천 상품 보기</span>
+            <span class="coupang-d">필요한 물건이 있으면 쿠팡에서 바로 확인해 보세요.</span>
+          </span>
+          <span class="coupang-go">바로가기 →</span>
+        </a>
+        <p class="coupang-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      </div>
     </section>
   </div>
 </div>
