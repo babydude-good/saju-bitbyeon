@@ -343,6 +343,83 @@
     .coupang-ad ins { max-width: 100%; }
     .coupang-ad iframe { max-width: 100%; border: 0; vertical-align: top; }
     .coupang-note { max-width: 320px; margin: 7px auto 0; font-size:11px; line-height:1.5; color:#867d74; letter-spacing:-0.1px; }
+
+    /* ===== 티저 오행 밸런스 막대 ===== */
+    .tr-obar { background:#fff; border:1px solid var(--border); border-radius:14px; padding:13px 14px 11px; margin-bottom:10px; }
+    .tr-obar-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:9px; }
+    .tr-obar-title { font-size:12px; font-weight:900; color:var(--accent-dark); letter-spacing:-0.2px; }
+    .tr-obar-sub { font-size:10.5px; font-weight:700; color:#a1978c; }
+    .tr-ob-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+    .tr-ob-el { flex:none; width:20px; font-size:12px; font-weight:900; color:#4a423a; }
+    .tr-ob-track { flex:1; height:10px; background:#f3ede6; border-radius:999px; overflow:hidden; }
+    .tr-ob-fill { display:block; height:100%; border-radius:999px; transition:width .35s ease; }
+    .tr-ob-num { flex:none; width:56px; text-align:right; font-size:10.5px; font-weight:800; color:#8b8178; }
+    .tr-ob-row.zero .tr-ob-el { color:#c3bab0; }
+    .tr-ob-row.zero .tr-ob-num { color:#c3bab0; }
+    .tr-ob-row.over .tr-ob-num { color:var(--accent-dark); }
+    .tr-gaeun { display:flex; align-items:flex-start; gap:9px; background:var(--soft); border:1px solid rgba(255,111,15,0.28); border-radius:12px; padding:11px 12px; margin-bottom:8px; }
+    .tr-gaeun-swatches { flex:none; display:flex; gap:3px; padding-top:2px; }
+    .tr-gaeun-swatches i { display:block; width:14px; height:14px; border-radius:4px; border:1px solid rgba(0,0,0,0.12); }
+    .tr-gaeun-body { min-width:0; }
+    .tr-gaeun-k { font-size:10.5px; font-weight:900; color:var(--accent-dark); letter-spacing:-0.2px; }
+    .tr-gaeun-v { font-size:12px; color:#4a423a; line-height:1.55; margin-top:2px; }
+    .tr-siju { background:#fff; border:1px dashed #d9d1c7; border-radius:12px; padding:11px 12px; font-size:12px; color:#5b544d; line-height:1.6; margin-bottom:14px; }
+    .tr-siju b { color:var(--accent-dark); cursor:pointer; text-decoration:underline; }
+
+    /* ===== 2인 케미 (선택 입력) ===== */
+    .chem-toggle {
+      display:flex; align-items:center; gap:7px; width:100%; margin-top:10px; text-align:left;
+      background:#fff; border:1.5px dashed #d9d1c7; border-radius:10px; padding:10px 11px;
+      font-family:inherit; font-size:12.5px; font-weight:800; color:#4a423a; cursor:pointer; line-height:1.4;
+    }
+    .chem-toggle .chem-mark {
+      flex:none; width:18px; height:18px; border-radius:50%; background:#f3ede6; color:#8b8178;
+      display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; line-height:1;
+    }
+    .chem-toggle .chem-sub { font-size:10.5px; font-weight:700; color:#a1978c; }
+    .chem-toggle.on { border-style:solid; border-color:var(--accent); background:var(--soft); color:var(--accent-dark); }
+    .chem-toggle.on .chem-mark { background:var(--accent); color:#fff; }
+    .chem-fields { margin-top:8px; background:#faf8f5; border-radius:10px; padding:10px 11px; }
+    .chem-fields .tf-calnote { display:block; margin-top:6px; }
+    .chem-result { border:1.5px solid #f0b8c4; background:#fff7f9; border-radius:16px; padding:15px; margin-bottom:10px; }
+    .chem-result .tr-card-label { color:#c9365c; }
+    .chem-gz { display:flex; align-items:center; gap:8px; margin:2px 0 8px; }
+    .chem-gz .g { flex:1; text-align:center; background:#fff; border:1px solid #f3d6dd; border-radius:10px; padding:7px 4px; }
+    .chem-gz .g .who { font-size:10px; font-weight:800; color:#a1978c; }
+    .chem-gz .g .v { font-size:17px; font-weight:900; letter-spacing:1px; }
+    .chem-gz .heart { flex:none; font-size:15px; }
+    .chem-key { font-size:19px; font-weight:900; letter-spacing:-0.3px; color:#b52c50; margin-bottom:4px; }
+    .chem-line { font-size:12.5px; color:#4a423a; line-height:1.65; }
+    .chem-break { margin-top:7px; font-size:11px; color:#8b8178; background:#fff; border-radius:8px; padding:7px 9px; line-height:1.5; }
+
+    /* ===== 실제 PDF 페이지 미리보기 (좌우 스와이프) ===== */
+    .pv-slide-wrap { margin-top:14px; background:linear-gradient(160deg,#241b15 0%,#3c291e 100%); border-radius:18px; padding:14px 0 12px; }
+    .pv-slide-head { display:flex; justify-content:space-between; align-items:baseline; padding:0 14px 9px; }
+    .pv-slide-head .k { font-size:12.5px; font-weight:900; color:#ffc79c; }
+    .pv-slide-head .s { font-size:10.5px; font-weight:700; color:#c8b19c; }
+    .pv-slide {
+      position: relative;
+      display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:2px 14px 4px;
+    }
+    .pv-slide::-webkit-scrollbar { display:none; }
+    .pv-page {
+      flex:0 0 84%; scroll-snap-align:center; background:#fff; border-radius:10px; overflow:hidden;
+      box-shadow:0 8px 22px rgba(0,0,0,0.4); margin:0;
+    }
+    .pv-page img { display:block; width:100%; height:auto; background:#fff; }
+    .pv-page figcaption { font-size:10px; font-weight:800; color:#8b8178; background:#fff; padding:6px 9px 7px; border-top:1px solid #f0ebe4; }
+    .pv-slide-nav { display:flex; align-items:center; justify-content:center; gap:14px; padding:9px 14px 0; }
+    .pv-slide-nav button {
+      width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,199,156,0.45);
+      background:rgba(255,255,255,0.08); color:#ffc79c; font-size:17px; font-weight:900; line-height:1; cursor:pointer; font-family:inherit;
+    }
+    .pv-slide-count { font-size:11.5px; font-weight:800; color:#e5dcd4; letter-spacing:0.4px; }
+    .pv-slide-dots { display:flex; gap:5px; }
+    .pv-slide-dots i { display:block; width:6px; height:6px; border-radius:50%; background:rgba(255,199,156,0.35); }
+    .pv-slide-dots i.on { background:#ffb37e; }
+    .pv-slide-note { padding:9px 16px 0; font-size:10.5px; line-height:1.55; color:#c8b19c; text-align:center; }
+    .pv-slide-note b { color:#ffc79c; }
   </style>
 </head>
 <body>
@@ -385,6 +462,20 @@
         </div>
         <label class="tf-check hidden" id="leapRow"><input type="checkbox" id="teaserLeap" /> 윤달(閏月)이에요</label>
 
+        <button type="button" class="chem-toggle" id="chemToggle" aria-pressed="false" aria-controls="chemFields" onclick="toggleChem()">
+          <span class="chem-mark" id="chemMark">+</span>
+          <span>상대방 생년월일도 같이 보기 <span class="chem-sub">연애·재회·직장 상사</span></span>
+        </button>
+        <div class="chem-fields hidden" id="chemFields">
+          <label class="tf-label" style="margin-top:0;">상대방 생년월일 <b>양력</b></label>
+          <div class="tf-row">
+            <select id="pYear" aria-label="상대방 출생 연도" onchange="onPartnerChange()"><option value="">년</option></select>
+            <select id="pMonth" aria-label="상대방 출생 월" onchange="onPartnerChange()"><option value="">월</option></select>
+            <select id="pDay" aria-label="상대방 출생 일" onchange="onPartnerChange()"><option value="">일</option></select>
+          </div>
+          <span class="tf-calnote">상대 생일도 케미 계산에만 쓰고 저장하지 않아요. 안 넣고 혼자 보셔도 그대로예요.</span>
+        </div>
+
         <label class="tf-label">가장 궁금한 주제 <b>1개</b></label>
         <div class="topic-grid" id="topicGrid">
           <button type="button" class="topic-btn selected" data-topic="신년" onclick="pickTopic(this)">2027 신년 흐름</button>
@@ -414,6 +505,35 @@
         <button type="button" class="pv-tab" data-pv="27000" onclick="pickPreview(this)">27,000원</button>
       </div>
       <div class="pv-panel" id="pvPanel"></div>
+
+      <!-- 실제 PDF 리포트 페이지 미리보기 (익명 예시 3장 · 좌우 스와이프) -->
+      <div class="pv-slide-wrap">
+        <div class="pv-slide-head">
+          <span class="k">📄 실제 PDF 페이지 미리보기</span>
+          <span class="s">좌우로 넘겨 보세요</span>
+        </div>
+        <div class="pv-slide" id="pvSlide" aria-label="PDF 리포트 페이지 미리보기">
+          <figure class="pv-page">
+            <img src="./assets/pdf-preview/p1-cover.webp" alt="2027 신년운세 리포트 표지·목차 예시 페이지" width="900" height="1273" loading="lazy" decoding="async" onload="pvSlideImgLoaded(this)" />
+            <figcaption>1 · 표지 &amp; 목차</figcaption>
+          </figure>
+          <figure class="pv-page">
+            <img src="./assets/pdf-preview/p2-monthly.webp" alt="2027년 12개월 월별 흐름표 예시 페이지" width="900" height="1273" loading="lazy" decoding="async" onload="pvSlideImgLoaded(this)" />
+            <figcaption>2 · 2027년 월별 흐름표</figcaption>
+          </figure>
+          <figure class="pv-page">
+            <img src="./assets/pdf-preview/p3-gaeun.webp" alt="오행 밸런스와 개운 컬러 가이드 예시 페이지" width="900" height="1273" loading="lazy" decoding="async" onload="pvSlideImgLoaded(this)" />
+            <figcaption>3 · 개운·컬러 가이드</figcaption>
+          </figure>
+        </div>
+        <div class="pv-slide-nav">
+          <button type="button" aria-label="이전 페이지" onclick="pvSlideBy(-1)">‹</button>
+          <span class="pv-slide-count" id="pvSlideCount">1 / 3</span>
+          <div class="pv-slide-dots" id="pvSlideDots"><i class="on"></i><i></i><i></i></div>
+          <button type="button" aria-label="다음 페이지" onclick="pvSlideBy(1)">›</button>
+        </div>
+        <p class="pv-slide-note">이미지는 실제 고객 정보가 아닌 <b>김다온 · 1990년생 예시</b>로 만든 샘플이에요.</p>
+      </div>
     </section>
 
     <section>
@@ -900,6 +1020,54 @@ var SAJU_TEASER = (function () {
   function generates(a, b) { return (elIndexOf(a) + 1) % 5 === elIndexOf(b); } /* a가 b를 생 */
   function controls(a, b) { return (elIndexOf(a) + 2) % 5 === elIndexOf(b); }  /* a가 b를 극 */
 
+  /* ---------- 오행 밸런스 · 개운 컬러/소품 ---------- */
+  var EL_META = {
+    목: { color: '초록·연두', item: '화분이나 나무 소재 소품', dir: '동쪽', swatch: ['#2f7a3d', '#8ccf7e', '#dff0d8'] },
+    화: { color: '빨강·주황', item: '향초나 붉은 액세서리', dir: '남쪽', swatch: ['#c9333a', '#ff7a45', '#ffd6c2'] },
+    토: { color: '노랑·베이지', item: '도자기 컵이나 황토색 가방', dir: '중앙', swatch: ['#b7862c', '#e3c27a', '#f3e3c3'] },
+    금: { color: '흰색·실버', item: '금속 시계나 실버 액세서리', dir: '서쪽', swatch: ['#6f757e', '#b9bec6', '#e9eaec'] },
+    수: { color: '검정·네이비', item: '유리 물병이나 남색 소품', dir: '북쪽', swatch: ['#14213d', '#2f5f9e', '#a9c4e8'] }
+  };
+  var SUPPRESS = { 목: '금', 화: '수', 토: '목', 금: '화', 수: '토' }; /* X를 눌러 주는 오행 */
+  var EL_HEX = { 목: '#3f8f4f', 화: '#e0503a', 토: '#c9922e', 금: '#8a8f98', 수: '#2f5f9e' };
+
+  /* 여섯 글자(년·월·일 간지) 기준 비율 막대 — 합이 100%가 되게 마지막 항을 보정 */
+  function elemBalance(cnt) {
+    var total = 0, sum = 0, i, k, rows = [];
+    for (i = 0; i < EL_CYCLE.length; i++) total += (cnt[EL_CYCLE[i]] || 0);
+    for (i = 0; i < EL_CYCLE.length; i++) {
+      k = EL_CYCLE[i];
+      var n = cnt[k] || 0;
+      var pct = total ? Math.round(n * 100 / total) : 0;
+      rows.push({ el: k, count: n, pct: pct, hex: EL_HEX[k] });
+      sum += pct;
+    }
+    if (rows.length && sum !== 100) rows[rows.length - 1].pct += (100 - sum);
+    for (i = 0; i < rows.length; i++) rows[i].fill = rows[i].count ? Math.max(rows[i].pct, 6) : 0;
+    return rows;
+  }
+
+  /* 부족/과열 기준 개운 컬러·소품 한 줄 */
+  function gaeunOf(cnt, missing, heavy) {
+    var el, why = '', mode;
+    if (missing.length) {
+      el = missing[0]; mode = 'lack';
+      why = missing.length > 1
+        ? '부족한 ' + missing.join('·') + ' 가운데 ' + el + '(' + C.EL_HANJA[el] + ')부터'
+        : '부족한 ' + el + '(' + C.EL_HANJA[el] + ')를';
+    } else if (heavy.length) {
+      el = SUPPRESS[heavy[0]]; mode = 'over';
+      why = '과열된 ' + heavy[0] + '(' + C.EL_HANJA[heavy[0]] + ') ' + cnt[heavy[0]] + '개를 눌러 주는 ' + el + '(' + C.EL_HANJA[el] + ')를';
+    } else {
+      el = '수'; mode = 'balanced';
+    }
+    var m = EL_META[el];
+    var line = mode === 'balanced'
+      ? '다섯 기운이 고른 편이에요. 굳이 채우기보다 ' + m.color + ', ' + m.item + ' 하나로 마무리하면 좋아요.'
+      : why + ' 채우는 ' + m.color + ', ' + m.item + ' 하나.';
+    return { el: el, color: m.color, item: m.item, dir: m.dir, swatch: m.swatch, line: line, mode: mode };
+  }
+
   /* ---------- 십신 ---------- */
   function tenGod(dayStem, dayYY, otherEl, otherYY) {
     var dEl = C.GAN_EL[dayStem];
@@ -1094,7 +1262,7 @@ var SAJU_TEASER = (function () {
     return cnt;
   }
 
-  function build(birth, topicKey) {
+  function build(birth, topicKey, partnerBirth) {
     var P = C.pillars(birth);
     if (!P.ok) return P;
     topicKey = TOPICS[topicKey] ? topicKey : '신년';
@@ -1127,6 +1295,8 @@ var SAJU_TEASER = (function () {
     var cnt = elemCounts(P);
     var missing = Object.keys(cnt).filter(function (k) { return cnt[k] === 0; });
     var heavy = Object.keys(cnt).filter(function (k) { return cnt[k] >= 3; });
+    var obalance = elemBalance(cnt);
+    var gaeun = gaeunOf(cnt, missing, heavy);
 
     var flow = '2027 정미년은 내 일간 ' + C.GAN_KR[dStem] + '(' + C.GAN[dStem] + '·' + C.GAN_EL[dStem] + ')에 ' +
       tgStem + ' 기운이 들어오는 해입니다. ' + tg.line.charAt(0).toUpperCase() + tg.line.slice(1) + '. ' +
@@ -1170,6 +1340,7 @@ var SAJU_TEASER = (function () {
 
     var solarText = P.solar[0] + '.' + fmt2(P.solar[1]) + '.' + fmt2(P.solar[2]);
     var lunarText = P.lunar ? '음력 ' + P.lunar.year + '.' + (P.lunar.leap ? '윤' : '') + P.lunar.month + '.' + P.lunar.day : '';
+    var chem = partnerBirth ? compat(birth, partnerBirth) : null;
 
     return {
       ok: true,
@@ -1188,7 +1359,8 @@ var SAJU_TEASER = (function () {
       keyword: tg.key, keywordLine: tg.line, careLine: tg.care,
       palaceName: pal.name, palaceArea: pal.area,
       relWord: relKo, relKey: primary.rel,
-      elemCounts: cnt, missing: missing, heavy: heavy,
+      elemCounts: cnt, missing: missing, heavy: heavy, obalance: obalance, gaeun: gaeun,
+      chem: chem,
       best: { label: best.month.label, gz: best.month.gz, range: best.month.range, why: monthWhy(best, true, P) },
       worst: { label: worst.month.label, gz: worst.month.gz, range: worst.month.range, why: monthWhy(worst, false, P) },
       flow: flow, moneyLine: moneyLine, structure: structure, elemNote: elemNote,
@@ -1196,18 +1368,90 @@ var SAJU_TEASER = (function () {
     };
   }
 
+  /* ---------- 2인 케미 (선택 입력) ---------- */
+  var CHEM = {
+    합: { key: '한 배를 타는 사이', line: '말이 통하고 결정이 빨리 맞는 결이에요. 한쪽이 먼저 손을 내밀면 금방 가까워집니다.' },
+    삼합: { key: '판을 함께 키우는 사이', line: '둘만으로도 통하지만, 공통의 목표나 사람이 끼면 힘이 더 커지는 결이에요.' },
+    충: { key: '끌리다 부딪히는 사이', line: '자극이 크고 감정 기복도 큰 결이에요. 가까울수록 말 한마디가 세게 꽂힙니다.' },
+    형: { key: '닮아서 걸리는 사이', line: '비슷한 약점끼리 부딪히는 결이에요. 서운한 지점이 같아서 설명 없이도 아픕니다.' },
+    해: { key: '말이 어긋나기 쉬운 사이', line: '큰일은 없는데 서운함이 쌓이기 쉬운 결이에요. 확인하지 않고 넘기면 다음에 커집니다.' },
+    겹침: { key: '같은 결로 겹치는 사이', line: '같은 글자가 겹쳐 편하고 익숙한 결이에요. 대신 변화를 만들려면 한쪽이 먼저 움직여야 합니다.' },
+    무관: { key: '서로 간섭 없는 사이', line: '직접 부딪히는 글자가 없는 결이에요. 거리를 두면 편하고, 가까워지려면 시간이 필요합니다.' }
+  };
+  var CHEM_REL = { 합: '合', 충: '沖', 형: '刑', 해: '害', 삼합: '三合', 겹침: '같은 글자', 무관: '맞물림 없음' };
+
+  /* 두 사람 일주·지지 기준 2027 케미 — 일지→월지→년지 순으로 가장 강한 관계를 대표로 */
+  function compat(birthA, birthB) {
+    var A = C.pillars(birthA), B = C.pillars(birthB);
+    if (!A.ok) return A;
+    if (!B.ok) return B;
+    var rels = {
+      day: relation(A.day.branch, B.day.branch),
+      month: relation(A.month.branch, B.month.branch),
+      year: relation(A.year.branch, B.year.branch)
+    };
+    var order = ['day', 'month', 'year'], top = 'day', i;
+    for (i = 1; i < order.length; i++) {
+      if (REL_SCORE[rels[order[i]]] > REL_SCORE[rels[top]]) top = order[i];
+    }
+    var rel = rels[top];
+    var info = CHEM[rel];
+    var nameOf = { day: '일지', month: '월지', year: '년지' };
+    var breakLine = nameOf.day + ' ' + CHEM_REL[rels.day] + ' · ' + nameOf.month + ' ' + CHEM_REL[rels.month] + ' · ' + nameOf.year + ' ' + CHEM_REL[rels.year];
+
+    var seunA = relation(7, A.day.branch), seunB = relation(7, B.day.branch);
+    var SEUN_WORD = { 합: '合으로', 충: '沖으로', 형: '刑으로', 해: '害로', 삼합: '三合으로', 겹침: '같은 글자가 겹치듯', 무관: '맞물림 없이' };
+    function st(r) { return (r === '합' || r === '삼합') ? 'good' : ((r === '충' || r === '형' || r === '해') ? 'bad' : (r === '겹침' ? 'repeat' : 'neutral')); }
+    var sa = st(seunA), sb = st(seunB), seunLine;
+    if (sa === 'good' && sb === 'good') seunLine = '2027년에는 두 사람 자리 모두에 좋은 글자가 들어와, 같은 결정을 같이 하기 좋은 해예요.';
+    else if (sa === 'bad' && sb === 'bad') seunLine = '2027년에는 두 사람 자리 모두가 흔들려요. 큰 결정은 한 박자 늦추고 확인부터 하세요.';
+    else if ((sa === 'good' && sb === 'bad') || (sa === 'bad' && sb === 'good')) seunLine = '2027년에는 한 사람은 풀리고 한 사람은 흔들려요. 속도를 맞추는 게 관건입니다.';
+    else if (sa === 'repeat' || sb === 'repeat') seunLine = '한쪽 자리에 같은 글자가 겹쳐, 지난번과 같은 장면이 한 번 더 올 수 있어요. 그때와 다르게 답하는 게 관건입니다.';
+    else if (sa === 'neutral' && sb === 'neutral') seunLine = '2027년에는 두 사람 자리를 크게 건드리지 않아요. 관계보다 각자의 일에 힘이 실리는 해예요.';
+    else seunLine = '2027년에는 한쪽만 움직이는 해예요. 먼저 말을 꺼내는 쪽이 유리합니다.';
+    var seun = '2027 정미년(未) — 내 일지에는 ' + SEUN_WORD[seunA] + ', 상대 일지에는 ' + SEUN_WORD[seunB] + ' 들어옵니다. ' + seunLine;
+
+    var aEl = C.GAN_EL[A.day.stem], bEl = C.GAN_EL[B.day.stem], elLine;
+    if (aEl === bEl) elLine = '두 사람 일간이 같은 ' + aEl + ' — 편하지만 같은 곳에서 같이 지치는 결이에요.';
+    else if (generates(aEl, bEl)) elLine = '내 기운(' + aEl + ')이 상대(' + bEl + ')를 살리는 쪽 — 내가 먼저 챙길수록 상대가 편해집니다.';
+    else if (generates(bEl, aEl)) elLine = '상대 기운(' + bEl + ')이 내(' + aEl + ')를 살리는 쪽 — 내가 기대는 자리가 편합니다.';
+    else if (controls(aEl, bEl)) elLine = '내 기운(' + aEl + ')이 상대(' + bEl + ')를 누르는 쪽 — 내가 앞서면 상대가 굳습니다.';
+    else elLine = '상대 기운(' + bEl + ')이 내(' + aEl + ')를 누르는 쪽 — 상대 속도에 맞추다 내 페이스를 잃기 쉬워요.';
+
+    return {
+      ok: true,
+      myGz: A.dayGz, partnerGz: B.dayGz,
+      myText: A.solar[0] + '.' + fmt2(A.solar[1]) + '.' + fmt2(A.solar[2]),
+      partnerText: B.solar[0] + '.' + fmt2(B.solar[1]) + '.' + fmt2(B.solar[2]),
+      rel: rel, relWord: CHEM_REL[rel], topArea: nameOf[top],
+      keyword: info.key, line: info.line, breakLine: breakLine,
+      seun: seun, elementLine: elLine,
+      caution: '지지 관계·오행은 전통 명리 기준으로 본 맛보기예요. 실제 관계는 두 분의 대화가 더 많이 정합니다.'
+    };
+  }
+
   /* 당근 채팅으로 보낼 문구 */
   function chatText(d) {
+    var ob = (d.obalance || []).map(function (r) { return r.el + r.count; }).join(' ');
+    var gaeunBit = d.gaeun ? (d.gaeun.el + ' 보완 — ' + d.gaeun.color + ' / ' + d.gaeun.item) : '';
     var msg = '[2027 무료 티저]\n' +
       '• 생년월일: ' + d.solarText + ' (' + (d.lunarText ? d.lunarText + ' 기준 입력' : '양력') + ')\n' +
       '• 궁금한 주제: ' + d.topicLabel + '\n' +
       '• 명식: ' + d.pillars.map(function (p) { return p.label + ' ' + p.gz; }).join(' / ') + ' (시주 미입력)\n' +
-      '• 티저 키워드: ' + d.keyword + ' / 좋은 달 ' + d.best.label + ', 조심할 달 ' + d.worst.label + '\n\n' +
-      '태어난 시(시주)와 대운까지 반영한 3~4줄 무료 풀이 부탁드려요!';
+      '• 티저 키워드: ' + d.keyword + ' / 좋은 달 ' + d.best.label + ', 조심할 달 ' + d.worst.label + '\n' +
+      '• 오행: ' + ob + ' → ' + gaeunBit + '\n';
+    if (d.chem && d.chem.ok) {
+      msg += '\n[2인 케미 맛보기]\n' +
+        '• 상대 생년월일: ' + d.chem.partnerText + ' (양력)\n' +
+        '• 상대 일주: ' + d.chem.partnerGz + '\n' +
+        '• 케미: ' + d.chem.keyword + ' (' + d.chem.breakLine + ')\n' +
+        '• 2027: ' + d.chem.seun + '\n';
+    }
+    msg += '\n태어난 시(시주)와 대운까지 반영한 3~4줄 무료 풀이 부탁드려요!';
     return msg;
   }
 
-  return { build: build, chatText: chatText, relation: relation, tenGod: tenGod, TOPICS: TOPICS };
+  return { build: build, chatText: chatText, compat: compat, elemBalance: elemBalance, gaeunOf: gaeunOf, relation: relation, tenGod: tenGod, TOPICS: TOPICS };
 })();
 
   function showToast(msg) {
@@ -2165,7 +2409,7 @@ var SAJU_TEASER = (function () {
   /* =====================================================================
      2027 무료 티저 UI
      ===================================================================== */
-  var TSTATE = { cal: 'solar', topic: '신년' };
+  var TSTATE = { cal: 'solar', topic: '신년', chem: false };
   var TLAST = null;
 
   function byId(id) { return document.getElementById(id); }
@@ -2188,6 +2432,31 @@ var SAJU_TEASER = (function () {
     for (var i = 0; i < btns.length; i++) btns[i].classList.remove('selected');
     if (el && el.classList) el.classList.add('selected');
     if (TLAST) runTeaser(true);
+  }
+
+  function toggleChem() {
+    TSTATE.chem = !TSTATE.chem;
+    var btn = byId('chemToggle'), fields = byId('chemFields'), mark = byId('chemMark');
+    if (btn) {
+      if (TSTATE.chem) btn.classList.add('on'); else btn.classList.remove('on');
+      btn.setAttribute('aria-pressed', TSTATE.chem ? 'true' : 'false');
+    }
+    if (mark) mark.textContent = TSTATE.chem ? '−' : '+';
+    if (fields) { if (TSTATE.chem) fields.classList.remove('hidden'); else fields.classList.add('hidden'); }
+    if (TLAST) runTeaser(true);
+  }
+
+  /* 상대방 생년월일 — 선택 입력이므로 비어 있으면 1인 흐름 그대로 */
+  function partnerBirth() {
+    if (!TSTATE.chem) return null;
+    var y = byId('pYear'), m = byId('pMonth'), d = byId('pDay');
+    if (!y || !m || !d || !y.value || !m.value || !d.value) return null;
+    return { y: parseInt(y.value, 10), m: parseInt(m.value, 10), d: parseInt(d.value, 10), hour: 12, lunar: false };
+  }
+
+  function onPartnerChange() {
+    fillPartnerDays();
+    if (TLAST && TSTATE.chem) runTeaser(true);
   }
 
   function showTeaserError(msg) {
@@ -2213,7 +2482,8 @@ var SAJU_TEASER = (function () {
     var y = parseInt(yEl.value, 10), mo = parseInt(mEl.value, 10), da = parseInt(dEl.value, 10);
     var leapEl = byId('teaserLeap');
     var birth = { y: y, m: mo, d: da, hour: 12, lunar: TSTATE.cal === 'lunar', leap: !!(leapEl && leapEl.checked) };
-    var data = SAJU_TEASER.build(birth, TSTATE.topic);
+    var partner = partnerBirth();
+    var data = SAJU_TEASER.build(birth, TSTATE.topic, partner);
     if (!data || !data.ok) {
       showTeaserError('이 날짜는 계산할 수 없어요. 1930~2035년 사이 생년월일로 다시 시도해 주세요.');
       sec.classList.add('hidden');
@@ -2222,7 +2492,7 @@ var SAJU_TEASER = (function () {
     clearTeaserError();
     TLAST = data;
     if (!keepScroll) trackEvent('teaser_submit', { topic: TSTATE.topic });
-    box.innerHTML = renderTeaser(data);
+    box.innerHTML = renderTeaser(data, TSTATE.chem && !partner);
     sec.classList.remove('hidden');
     setSticky('chat');
     if (!keepScroll) {
@@ -2234,11 +2504,18 @@ var SAJU_TEASER = (function () {
     return '<span class="' + (cls || '') + '">' + k + ' ' + v + '</span>';
   }
 
-  function renderTeaser(d) {
+  function renderTeaser(d, chemPending) {
     var cnt = d.elemCounts;
-    var elems = ['목', '화', '토', '금', '수'].map(function (k) {
-      var cls = cnt[k] === 0 ? 'zero' : (cnt[k] >= 3 ? 'over' : '');
-      return elChip(k, String(cnt[k]), cls);
+    var obars = (d.obalance || []).map(function (r) {
+      var cls = r.count === 0 ? ' zero' : (r.count >= 3 ? ' over' : '');
+      return '<div class="tr-ob-row' + cls + '">' +
+        '<span class="tr-ob-el">' + r.el + '</span>' +
+        '<span class="tr-ob-track"><i class="tr-ob-fill" style="width:' + r.fill + '%;background:' + r.hex + '"></i></span>' +
+        '<span class="tr-ob-num">' + r.count + '개 · ' + r.pct + '%</span>' +
+        '</div>';
+    }).join('');
+    var sw = (d.gaeun && d.gaeun.swatch ? d.gaeun.swatch : []).map(function (c) {
+      return '<i style="background:' + c + '"></i>';
     }).join('');
     var pillars = d.pillars.map(function (p) {
       return '<div class="tr-pillar"><div class="pl">' + p.label + '</div><div class="gz">' + p.gz +
@@ -2252,8 +2529,18 @@ var SAJU_TEASER = (function () {
     h += '</div>';
     if (d.note) h += '<div class="teaser-error" style="display:block;margin:0 0 12px;background:#fffbe9;border-color:#ffe6a3;color:#8a6100;">' + d.note + '</div>';
     h += '<div class="tr-pillars">' + pillars + '</div>';
-    h += '<div class="tr-elem">' + elems + '</div>';
+    h += '<div class="tr-obar">';
+    h += '  <div class="tr-obar-head"><span class="tr-obar-title">내 오행 밸런스</span><span class="tr-obar-sub">년·월·일 여섯 글자</span></div>';
+    h += obars;
+    h += '</div>';
     h += '<div class="tr-elem-note">' + d.elemNote + '</div>';
+    if (d.gaeun) {
+      h += '<div class="tr-gaeun">';
+      h += '  <span class="tr-gaeun-swatches">' + sw + '</span>';
+      h += '  <div class="tr-gaeun-body"><div class="tr-gaeun-k">2027 개운 컬러 · 소품</div><div class="tr-gaeun-v">' + d.gaeun.line + '</div></div>';
+      h += '</div>';
+    }
+    h += '<div class="tr-siju">태어난 시(시주) 2글자에 따라 빈 오행이 채워질 수 있어요. → <b onclick="sendTeaserToChat()">당근 채팅에서 시주 포함 3~4줄 무료 확인</b></div>';
 
     h += '<div class="tr-card hl">';
     h += '  <div class="tr-card-label">2027 핵심 키워드</div>';
@@ -2271,6 +2558,22 @@ var SAJU_TEASER = (function () {
     h += '    <span class="tr-rng">' + d.worst.gz + '월 · ' + d.worst.range + '</span>';
     h += '    <div class="tr-why">' + d.worst.why + '</div></div>';
     h += '</div>';
+
+    if (d.chem && d.chem.ok) {
+      h += '<div class="chem-result">';
+      h += '  <div class="tr-card-label">💞 2인 케미 10초 맛보기</div>';
+      h += '  <div class="chem-gz">';
+      h += '    <div class="g"><div class="who">나 · ' + d.chem.myText + '</div><div class="v">' + d.chem.myGz + '</div></div>';
+      h += '    <div class="heart">💞</div>';
+      h += '    <div class="g"><div class="who">상대 · ' + d.chem.partnerText + '</div><div class="v">' + d.chem.partnerGz + '</div></div>';
+      h += '  </div>';
+      h += '  <div class="chem-key">' + d.chem.keyword + '</div>';
+      h += '  <div class="chem-line">' + d.chem.line + '</div>';
+      h += '  <div class="chem-break">' + d.chem.breakLine + '<br/>' + d.chem.seun + '<br/>' + d.chem.elementLine + '</div>';
+      h += '</div>';
+    } else if (chemPending) {
+      h += '<div class="tr-siju">상대 생년월일의 년·월·일을 다 고르면 <b>2인 케미</b>도 함께 나와요. 지금 결과는 내 사주만으로 본 1인 티저예요.</div>';
+    }
 
     h += '<div class="tr-card">';
     h += '  <div class="tr-card-label">한 줄 흐름</div>';
@@ -2413,6 +2716,54 @@ var SAJU_TEASER = (function () {
     panel.innerHTML = h;
   }
 
+  /* ===== PDF 페이지 미리보기 슬라이드 ===== */
+  var PVS = { idx: 0, n: 3 };
+  function pvSlideImgLoaded(img) {
+    if (img && img.naturalWidth === 0) {
+      try { img.alt = 'PDF 예시 페이지를 불러오지 못했어요'; } catch (e) {}
+    }
+  }
+  function pvSlideSet(i) {
+    var wrap = byId('pvSlide');
+    var n = (wrap && wrap.children && wrap.children.length) ? wrap.children.length : PVS.n;
+    if (i < 0) i = 0;
+    if (i > n - 1) i = n - 1;
+    PVS.idx = i; PVS.n = n;
+    var c = byId('pvSlideCount');
+    if (c) c.textContent = (i + 1) + ' / ' + n;
+    var dots = byId('pvSlideDots');
+    if (dots && dots.children) {
+      for (var k = 0; k < dots.children.length; k++) dots.children[k].className = (k === i) ? 'on' : '';
+    }
+  }
+  function pvSlideGo(i) {
+    var wrap = byId('pvSlide');
+    if (!wrap || !wrap.children || !wrap.children.length) return;
+    if (i < 0) i = 0;
+    if (i > wrap.children.length - 1) i = wrap.children.length - 1;
+    pvSlideSet(i);
+    var page = wrap.children[i];
+    try {
+      var left = page.offsetLeft - (wrap.clientWidth - page.offsetWidth) / 2;
+      if (left < 0) left = 0;
+      if (wrap.scrollTo) wrap.scrollTo({ left: left, behavior: 'smooth' });
+      else wrap.scrollLeft = left;
+    } catch (e) {}
+  }
+  function pvSlideBy(step) { pvSlideGo(PVS.idx + step); }
+  function pvSlideSync() {
+    var wrap = byId('pvSlide');
+    if (!wrap || !wrap.children || !wrap.children.length) return;
+    var w = wrap.clientWidth || 0;
+    if (!w) return;
+    pvSlideSet(Math.round((wrap.scrollLeft || 0) / w));
+  }
+  function initPvSlide() {
+    var wrap = byId('pvSlide');
+    if (wrap && wrap.addEventListener) wrap.addEventListener('scroll', pvSlideSync, { passive: true });
+    pvSlideSet(0);
+  }
+
   function initSticky() {
     var bar = byId('stickyBar');
     if (!bar) return;
@@ -2437,7 +2788,32 @@ var SAJU_TEASER = (function () {
       mEl.innerHTML = mh;
     }
     fillDays();
+    var pyEl = byId('pYear'), pmEl = byId('pMonth');
+    if (pyEl && pyEl.options && pyEl.options.length <= 1) {
+      var ph = '<option value="">년</option>';
+      for (var py = 2014; py >= 1930; py--) ph += '<option value="' + py + '">' + py + '년</option>';
+      pyEl.innerHTML = ph;
+    }
+    if (pmEl && pmEl.options && pmEl.options.length <= 1) {
+      var phm = '<option value="">월</option>';
+      for (var pmm = 1; pmm <= 12; pmm++) phm += '<option value="' + pmm + '">' + pmm + '월</option>';
+      pmEl.innerHTML = phm;
+    }
+    fillPartnerDays();
     renderPreview('990');
+    initPvSlide();
+  }
+
+  function fillPartnerDays() {
+    var dEl = byId('pDay'), yEl = byId('pYear'), mEl = byId('pMonth');
+    if (!dEl || !yEl || !mEl) return;
+    var y = parseInt(yEl.value, 10), m = parseInt(mEl.value, 10);
+    var n = (y && m) ? daysInMonth(y, m, false, false) : 31;
+    var keep = dEl.value;
+    var html = '<option value="">일</option>';
+    for (var d = 1; d <= n; d++) html += '<option value="' + d + '">' + d + '일</option>';
+    dEl.innerHTML = html;
+    if (keep && parseInt(keep, 10) <= n) dEl.value = keep;
   }
 
   function daysInMonth(y, m, lunar, leap) {
