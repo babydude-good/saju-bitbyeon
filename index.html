@@ -363,7 +363,7 @@
     .tr-gaeun-body { min-width:0; }
     .tr-gaeun-k { font-size:10.5px; font-weight:900; color:var(--accent-dark); letter-spacing:-0.2px; }
     .tr-gaeun-v { font-size:12px; color:#4a423a; line-height:1.55; margin-top:2px; }
-    .tr-siju { background:#fff; border:1px dashed #d9d1c7; border-radius:12px; padding:11px 12px; font-size:12px; color:#5b544d; line-height:1.6; margin-bottom:14px; }
+    .tr-siju { background:#fff; border:1px dashed #d9d1c7; border-radius:12px; padding:11px 12px; font-size:12px; color:#5b544d; line-height:1.6; margin-bottom:14px; word-break:keep-all; }
     .tr-siju b { color:var(--accent-dark); cursor:pointer; text-decoration:underline; }
 
     /* ===== 2인 케미 (선택 입력) ===== */
@@ -371,7 +371,10 @@
       display:flex; align-items:center; gap:7px; width:100%; margin-top:10px; text-align:left;
       background:#fff; border:1.5px dashed #d9d1c7; border-radius:10px; padding:10px 11px;
       font-family:inherit; font-size:12.5px; font-weight:800; color:#4a423a; cursor:pointer; line-height:1.4;
+      word-break:keep-all;
     }
+    .chem-text { display:flex; flex-direction:column; gap:1px; min-width:0; }
+    .chem-text b { font-weight:800; }
     .chem-toggle .chem-mark {
       flex:none; width:18px; height:18px; border-radius:50%; background:#f3ede6; color:#8b8178;
       display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; line-height:1;
@@ -390,7 +393,7 @@
     .chem-gz .heart { flex:none; font-size:15px; }
     .chem-key { font-size:19px; font-weight:900; letter-spacing:-0.3px; color:#b52c50; margin-bottom:4px; }
     .chem-line { font-size:12.5px; color:#4a423a; line-height:1.65; }
-    .chem-break { margin-top:7px; font-size:11px; color:#8b8178; background:#fff; border-radius:8px; padding:7px 9px; line-height:1.5; }
+    .chem-break { margin-top:7px; font-size:11px; color:#8b8178; background:#fff; border-radius:8px; padding:7px 9px; line-height:1.5; word-break:keep-all; }
 
     /* ===== 실제 PDF 페이지 미리보기 (좌우 스와이프) ===== */
     .pv-slide-wrap { margin-top:14px; background:linear-gradient(160deg,#241b15 0%,#3c291e 100%); border-radius:18px; padding:14px 0 12px; }
@@ -400,7 +403,7 @@
     .pv-slide {
       position: relative;
       display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory;
-      -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:2px 14px 4px;
+      -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:2px 28px 6px;
     }
     .pv-slide::-webkit-scrollbar { display:none; }
     .pv-page {
@@ -464,7 +467,7 @@
 
         <button type="button" class="chem-toggle" id="chemToggle" aria-pressed="false" aria-controls="chemFields" onclick="toggleChem()">
           <span class="chem-mark" id="chemMark">+</span>
-          <span>상대방 생년월일도 같이 보기 <span class="chem-sub">연애·재회·직장 상사</span></span>
+          <span class="chem-text"><b>상대방 생년월일도 같이 보기</b><span class="chem-sub">연애·재회·직장 상사 · 선택 입력</span></span>
         </button>
         <div class="chem-fields hidden" id="chemFields">
           <label class="tf-label" style="margin-top:0;">상대방 생년월일 <b>양력</b></label>
@@ -2754,9 +2757,15 @@ var SAJU_TEASER = (function () {
   function pvSlideSync() {
     var wrap = byId('pvSlide');
     if (!wrap || !wrap.children || !wrap.children.length) return;
-    var w = wrap.clientWidth || 0;
-    if (!w) return;
-    pvSlideSet(Math.round((wrap.scrollLeft || 0) / w));
+    var center = (wrap.scrollLeft || 0) + (wrap.clientWidth || 0) / 2;
+    var best = 0, bestD = Infinity;
+    for (var i = 0; i < wrap.children.length; i++) {
+      var ch = wrap.children[i];
+      var c = (ch.offsetLeft || 0) + (ch.offsetWidth || 0) / 2;
+      var d = Math.abs(c - center);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    pvSlideSet(best);
   }
   function initPvSlide() {
     var wrap = byId('pvSlide');
