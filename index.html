@@ -1033,6 +1033,10 @@ var SAJU_TEASER = (function () {
   };
   var SUPPRESS = { 목: '금', 화: '수', 토: '목', 금: '화', 수: '토' }; /* X를 눌러 주는 오행 */
   var EL_HEX = { 목: '#3f8f4f', 화: '#e0503a', 토: '#c9922e', 금: '#8a8f98', 수: '#2f5f9e' };
+  /* 받침 있는 오행(목·금)과 없는 오행(화·토·수)의 조사 */
+  function josa(el, withBatchim, withoutBatchim) {
+    return ('목금'.indexOf(el) >= 0) ? withBatchim : withoutBatchim;
+  }
 
   /* 여섯 글자(년·월·일 간지) 기준 비율 막대 — 합이 100%가 되게 마지막 항을 보정 */
   function elemBalance(cnt) {
@@ -1056,11 +1060,11 @@ var SAJU_TEASER = (function () {
     if (missing.length) {
       el = missing[0]; mode = 'lack';
       why = missing.length > 1
-        ? '부족한 ' + missing.join('·') + ' 가운데 ' + el + '(' + C.EL_HANJA[el] + ')부터'
-        : '부족한 ' + el + '(' + C.EL_HANJA[el] + ')를';
+        ? '부족한 ' + missing.join('·') + ' 가운데 ' + el + '(' + C.EL_HANJA[el] + ')' + josa(el, '을', '를')
+        : '부족한 ' + el + '(' + C.EL_HANJA[el] + ')' + josa(el, '을', '를');
     } else if (heavy.length) {
       el = SUPPRESS[heavy[0]]; mode = 'over';
-      why = '과열된 ' + heavy[0] + '(' + C.EL_HANJA[heavy[0]] + ') ' + cnt[heavy[0]] + '개를 눌러 주는 ' + el + '(' + C.EL_HANJA[el] + ')를';
+      why = '과열된 ' + heavy[0] + '(' + C.EL_HANJA[heavy[0]] + ') ' + cnt[heavy[0]] + '개를 눌러 주는 ' + el + '(' + C.EL_HANJA[el] + ')' + josa(el, '을', '를');
     } else {
       el = '수'; mode = 'balanced';
     }
@@ -1310,8 +1314,9 @@ var SAJU_TEASER = (function () {
 
     var elemNote = '';
     if (missing.length) {
+      var lastMissing = missing[missing.length - 1];
       elemNote = '사주 여섯 글자에 ' + missing.map(function (m) { return m + '(' + C.EL_HANJA[m] + ')'; }).join('·') +
-        '가 없습니다. 없는 기운은 타고난 것이 아니라 배워서 채우는 자리로 봅니다.';
+        josa(lastMissing, '이', '가') + ' 없습니다. 없는 기운은 타고난 것이 아니라 배워서 채우는 자리로 봅니다.';
     } else if (heavy.length) {
       elemNote = heavy.map(function (h) { return h + '(' + C.EL_HANJA[h] + ') ' + cnt[h] + '개'; }).join('·') +
         '로 많은 편입니다. 과유불급 — 그 기운이 과열되지 않게 조절하는 게 관건입니다.';
