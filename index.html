@@ -1222,7 +1222,7 @@ var SAJU_TEASER = (function () {
   function scoreMonths(P, topic) {
     var dayB = P.day.branch, monthB = P.month.branch, yearB = P.year.branch;
     var dayEl = C.GAN_EL[P.day.stem];
-    var ms = monthsOf2027(P.year.stem);
+    var ms = monthsOf2027(3); /* 2027 丁未년 (丁 = 3) */
     var scored = ms.map(function (m) {
       var s = 0;
       var rDay = relation(m.branch, dayB);
